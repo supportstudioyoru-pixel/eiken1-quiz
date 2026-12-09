@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb" id="tc">
+<title>英検1級 頻出単語クイズ</title>
+<script>(function(){var t="auto";try{t=JSON.parse(localStorage.getItem("eiken1_theme"))||"auto";}catch(e){}var d=t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");})();</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--main:#2563eb;--ok:#16a34a;--ng:#dc2626;--text:#1e293b;--sub:#64748b;--line:#e2e8f0;--onbg:#eff4ff;--okbg:#ecfdf3;--ngbg:#fef2f2;--chip:#f1f5f9;--btntext:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--main:#60a5fa;--ok:#4ade80;--ng:#f87171;--text:#e2e8f0;--sub:#94a3b8;--line:#334155;--onbg:#1e3a5f;--okbg:#14352a;--ngbg:#3b1d1d;--chip:#334155;--btntext:#0f172a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.5}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
+.lead{text-align:center;color:var(--sub);font-size:.9rem;margin:0 0 16px}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px}
+.card h2{font-size:.95rem;color:var(--sub);margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:30%;padding:12px 6px;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:1rem;color:var(--text)}
+.seg button.on{border-color:var(--main);background:#eff4ff;color:var(--main);font-weight:700}
+.btn{display:block;width:100%;min-height:52px;padding:14px;border:0;border-radius:14px;background:var(--main);color:#fff;font-size:1.1rem;font-weight:700}
+.btn.sub{background:#fff;color:var(--main);border:2px solid var(--main);margin-top:10px}
+.btn:active{opacity:.8}
+.hidden{display:none}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--main);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem;margin-bottom:10px}
+.q{font-size:2rem;font-weight:800;text-align:center;margin:18px 0 4px;word-break:break-word}
+.q.ja,.q.long{font-size:1.5rem}
+.pos{text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;padding:12px 14px;border:2px solid var(--line);background:#fff;border-radius:14px;font-size:1.05rem;text-align:left;color:var(--text)}
+.opt.ok{border-color:var(--ok);background:#ecfdf3;font-weight:700}
+.opt.ng{border-color:var(--ng);background:#fef2f2}
+.opt:disabled{opacity:1}
+.fb{text-align:center;font-weight:700;min-height:1.6em;margin:10px 0 0}
+.fb.ok{color:var(--ok)}.fb.ng{color:var(--ng)}
+.score{font-size:3rem;font-weight:800;text-align:center;color:var(--main);margin:6px 0}
+.rank{text-align:center;color:var(--sub);margin-bottom:10px}
+.wlist{list-style:none;margin:0;padding:0}
+.wlist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.wlist li:last-child{border:0}
+.wlist b{font-size:1.05rem}.wlist span{color:var(--sub);display:block;font-size:.95rem}
+.stat{color:var(--sub);font-size:.85rem;text-align:center;margin-top:6px}
+.hlist{list-style:none;margin:12px 0 0;padding:0}
+.hlist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hlist li:last-child{border:0}
+.hmain{flex:1;min-width:0}
+.hmain b{display:block;font-size:1.05rem;word-break:break-word}
+.hmain span{display:block;color:var(--sub);font-size:.95rem}
+.hmain small{color:var(--sub);font-size:.8rem}
+.hdel{flex:none;width:44px;height:44px;border:0;background:#f1f5f9;border-radius:12px;font-size:1.2rem;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);padding:18px 0;margin:0}
+.seg button,.opt{background:var(--card)}
+.seg button.on{background:var(--onbg)}
+.btn{color:var(--btntext)}
+.btn.sub{background:var(--card);color:var(--main)}
+.opt.ok{background:var(--okbg)}.opt.ng{background:var(--ngbg)}
+.hdel{background:var(--chip)}
+.qrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.spk{flex:none;width:44px;height:44px;margin-top:14px;border:2px solid var(--line);background:var(--card);border-radius:50%;font-size:1.2rem}
+.rec{display:flex;gap:8px;text-align:center}
+.rec div{flex:1}
+.rec b{display:block;font-size:1.5rem;color:var(--main)}
+.rec span{font-size:.75rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<h1>英検1級 頻出単語クイズ</h1>
+<p class="lead">スキマ時間に4択でサクッと練習</p>
+
+<section id="home">
+  <div class="card">
+    <h2>学習の記録</h2>
+    <div class="rec">
+      <div><b id="rStreak">0</b><span>連続学習日数</span></div>
+      <div><b id="rToday">0</b><span>今日の回答数</span></div>
+      <div><b id="rMas">0%</b><span>習得率</span></div>
+    </div>
+    <div class="bar" style="margin:12px 0 6px"><i id="rBar"></i></div>
+    <p class="stat" id="rTxt" style="margin:0"></p>
+  </div>
+  <div class="card">
+    <h2>出題形式</h2>
+    <div class="seg" id="modeSeg">
+      <button data-v="en2ja" class="on">英語 → 日本語</button>
+      <button data-v="ja2en">日本語 → 英語</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>種類</h2>
+    <div class="seg" id="posSeg">
+      <button data-v="all" class="on">すべて</button>
+      <button data-v="動">動詞</button>
+      <button data-v="名">名詞</button>
+      <button data-v="形">形容詞</button>
+      <button data-v="副">副詞</button>
+      <button data-v="熟">イディオム</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>問題数</h2>
+    <div class="seg" id="numSeg">
+      <button data-v="10" class="on">10問</button>
+      <button data-v="20">20問</button>
+      <button data-v="0">全問</button>
+    </div>
+  </div>
+  <button class="btn" id="start">スタート</button>
+  <button class="btn sub hidden" id="startWeak">苦手な単語だけ練習</button>
+  <button class="btn sub" id="openHist">学習履歴</button>
+  <p class="stat" id="stat"></p>
+  <div class="card" style="margin-top:14px">
+    <h2>表示テーマ</h2>
+    <div class="seg" id="themeSeg">
+      <button data-v="auto">自動</button>
+      <button data-v="light">ライト</button>
+      <button data-v="dark">ダーク</button>
+    </div>
+    <h2 style="margin-top:14px">発音の自動再生(🔊ボタンはいつでも使えます)</h2>
+    <div class="seg" id="speakSeg">
+      <button data-v="off">オフ</button>
+      <button data-v="on">オン</button>
+    </div>
+  </div>
+</section>
+
+<section id="hist" class="hidden">
+  <div class="card">
+    <h2>学習履歴</h2>
+    <div class="seg" id="histSeg">
+      <button data-v="miss" class="on">ミスした語</button>
+      <button data-v="w">未克服</button>
+      <button data-v="m">習得済み</button>
+    </div>
+    <ul class="hlist" id="histList"></ul>
+    <p class="empty hidden" id="histEmpty">該当する履歴はありません</p>
+  </div>
+  <button class="btn" id="histPractice">この一覧から出題</button>
+  <button class="btn sub" id="histClear">履歴をすべて消す</button>
+  <button class="btn sub" id="histBack">トップへ戻る</button>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="card">
+    <div class="meta"><span id="no"></span><span id="sc"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="qrow"><div class="q" id="qtext"></div><button class="spk hidden" id="spk" aria-label="発音を聞く">🔊</button></div>
+    <div class="pos" id="qpos"></div>
+    <div class="opts" id="opts"></div>
+    <p class="fb" id="fb"></p>
+    <button class="btn hidden" id="next" style="margin-top:12px">次へ</button>
+  </div>
+  <button class="btn sub" id="quit">やめる</button>
+</section>
+
+<section id="result" class="hidden">
+  <div class="card">
+    <div class="score" id="rs"></div>
+    <div class="rank" id="rr"></div>
+    <div id="wrongBox" class="hidden">
+      <h2>まちがえた単語</h2>
+      <ul class="wlist" id="wrong"></ul>
+    </div>
+  </div>
+  <button class="btn" id="retryWrong">まちがえた単語をもう一度</button>
+  <button class="btn sub" id="home2">トップへ戻る</button>
+</section>
+</main>
+
+<script src="idioms.js?v=2"></script>
+<script src="idioms-extra.js?v=1"></script>
+<script src="words-exam.js?v=2"></script>
+<script src="words-reading.js?v=1"></script>
+<script src="words-extra.js?v=1"></script>
+<script>
+// 形式: 英単語|品詞(動/名/形/副)|日本語
+const RAW = ``;
+const WORDS = [RAW,typeof RAW_MORE==="string"?RAW_MORE:"",typeof RAW_IDIOM==="string"?RAW_IDIOM:"",typeof RAW_EXAM==="string"?RAW_EXAM:"",typeof RAW_READ==="string"?RAW_READ:"",typeof RAW_EXTRA==="string"?RAW_EXTRA:"",typeof RAW_IDIOM2==="string"?RAW_IDIOM2:""].map(s=>s.trim()).filter(Boolean).join("\n").split("\n").map(l=>{const [en,pos,ja]=l.split("|");return {en,pos,ja};})
+  // 同じ綴り・同じ品詞の重複を除外
+  .filter((w,i,a)=>a.findIndex(x=>x.en===w.en&&x.pos===w.pos)===i);
+const POSNAME={動:"動詞",名:"名詞",形:"形容詞",副:"副詞",熟:"イディオム"};
+
+const $=id=>document.getElementById(id);
+const sel={mode:"en2ja",pos:"all",num:"10"};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+// 学習履歴: {キー:{w:ミス回数, c:正解回数, s:直近のミス以降の連続正解数, t:最終ミス時刻, u:最終回答時刻, l:直近の結果("w"=ミス/"c"=正解)}}
+// 連続正解数 s が MASTER 以上になった語は「習得済み」として通常の出題から外す
+const MASTER=2;
+let hist=store.get("eiken1_hist",{});
+store.get("eiken1_weak",[]).forEach(k=>{if(!hist[k])hist[k]={w:1,c:0,s:0,t:0,l:"w"};}); // 旧「苦手」データを引き継ぎ
+store.set("eiken1_weak",[]);
+const saveHist=()=>store.set("eiken1_hist",hist);
+const streak=h=>h?(h.s!==undefined?h.s:(h.l==="c"?1:0)):0; // 旧データ(sなし)は直近が正解なら1回扱い
+// 復習: 習得済みになってから REVIEW_DAYS 日たった語を1回だけ再出題する(復習に正解すれば習得済みを維持、ミスなら学習し直し)
+const REVIEW_DAYS=3;
+const isDue=h=>!!h&&streak(h)>=MASTER&&!h.r&&Date.now()-(h.m||0)>=REVIEW_DAYS*864e5;
+Object.values(hist).forEach(h=>{if(streak(h)>=MASTER&&!h.m)h.m=h.u||Date.now();}); // 旧データは最終回答日を習得日とみなす
+let best=store.get("eiken1_best",{});
+// 学習記録(日別の回答数・正解数)
+let log=store.get("eiken1_log",{});
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function logAnswer(ok){const e=log[dayKey()]||(log[dayKey()]={n:0,c:0});e.n++;if(ok)e.c++;store.set("eiken1_log",log);}
+function dayStreak(){const d=new Date();if(!log[dayKey(d)])d.setDate(d.getDate()-1);let n=0;while(log[dayKey(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+// 発音(ブラウザ標準の音声合成)
+const canSpeak="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+// 設定(テーマ・自動再生)
+let theme=store.get("eiken1_theme","auto"),autoSpeak=store.get("eiken1_speak",false);
+const dq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function applyTheme(){const d=theme==="dark"||(theme==="auto"&&dq&&dq.matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");$("tc").content=d?"#0f172a":"#2563eb";}
+const setSegOn=(id,v)=>[...$(id).children].forEach(c=>c.classList.toggle("on",c.dataset.v===v));
+function bindSetting(id,fn){$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(b.dataset.v);});}
+bindSetting("themeSeg",v=>{theme=v;store.set("eiken1_theme",v);setSegOn("themeSeg",v);applyTheme();});
+bindSetting("speakSeg",v=>{autoSpeak=v==="on";store.set("eiken1_speak",autoSpeak);setSegOn("speakSeg",v);});
+setSegOn("themeSeg",theme);setSegOn("speakSeg",autoSpeak?"on":"off");applyTheme();
+if(dq&&dq.addEventListener)dq.addEventListener("change",applyTheme);
+$("spk").onclick=()=>{if(qs[idx])speak(qs[idx].en);};
+let qs=[],idx=0,score=0,wrongs=[],answered=false,lastMode="en2ja";
+
+const key=w=>w.en+"|"+w.pos;
+const isMastered=w=>{const h=hist[key(w)];return streak(h)>=MASTER&&!isDue(h);};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function show(id){["home","quiz","result","hist"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+
+function bindSeg(id,k){
+  $(id).addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    [...$(id).children].forEach(c=>c.classList.toggle("on",c===b));
+    sel[k]=b.dataset.v;
+  });
+}
+bindSeg("modeSeg","mode");bindSeg("posSeg","pos");bindSeg("numSeg","num");
+
+function refreshHome(){
+  const weak=histRows("w").length,miss=histRows("miss").length,mas=histRows("m").length;
+  $("startWeak").classList.toggle("hidden",weak===0);
+  $("startWeak").textContent=`苦手な単語だけ練習(${weak}語)`;
+  $("openHist").textContent=`学習履歴(ミス ${miss}語・習得済み ${mas}語)`;
+  const td=log[dayKey()],masAll=WORDS.filter(isMastered).length,due=WORDS.filter(w=>isDue(hist[key(w)])).length;
+  $("rStreak").textContent=dayStreak();
+  $("rToday").textContent=td?td.n:0;
+  $("rMas").textContent=Math.round(masAll/WORDS.length*100)+"%";
+  $("rBar").style.width=(masAll/WORDS.length*100)+"%";
+  $("rTxt").textContent=`習得済み ${masAll} / ${WORDS.length}語`+(td?` ／ 今日の正解 ${td.c}問`:"")+(due?` ／ 🔁復習待ち ${due}語`:"");
+  const b=best[sel.mode];
+  const inSel=WORDS.filter(w=>sel.pos==="all"||w.pos===sel.pos);
+  const n=inSel.length,m=inSel.filter(isMastered).length;
+  const idi=WORDS.filter(w=>w.pos==="熟").length;
+  const info=sel.pos==="all"?`収録 ${WORDS.length}語(単語 ${WORDS.length-idi}・イディオム ${idi})`:`${POSNAME[sel.pos]} ${n}語(全収録 ${WORDS.length}語)`;
+  $("stat").textContent=info+` ／ 習得済み ${m}語(出題対象 ${n-m}語)`+(b!=null?` ／ 最高正答率 ${b}%`:"");
+}
+
+function startQuiz(pool,mode){
+  lastMode=mode;
+  qs=shuffle(pool);
+  idx=0;score=0;wrongs=[];
+  show("quiz");render();
+}
+
+function render(){
+  answered=false;
+  const w=qs[idx],mode=lastMode;
+  $("no").textContent=`${idx+1} / ${qs.length}`;
+  $("sc").textContent=`正解 ${score}`;
+  $("bar").style.width=(idx/qs.length*100)+"%";
+  const q=$("qtext");
+  q.textContent=mode==="en2ja"?w.en:w.ja;
+  q.classList.toggle("ja",mode==="ja2en");
+  q.classList.toggle("long",q.textContent.length>12);
+  $("qpos").textContent=`【${POSNAME[w.pos]}】`+(isDue(hist[key(w)])?" 🔁復習":"");
+  $("spk").classList.toggle("hidden",!canSpeak||mode!=="en2ja");
+  if(autoSpeak&&mode==="en2ja")speak(w.en);
+  // 誤答選択肢:同じ品詞から優先、答えと同じ表示文字列は除外
+  const ans=mode==="en2ja"?w.ja:w.en;
+  const disp=x=>mode==="en2ja"?x.ja:x.en;
+  // 同義語(同じ日本語訳・同じ英単語)は誤答に混ぜない
+  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans;
+  let cand=WORDS.filter(x=>x.pos===w.pos&&ok(x));
+  if(cand.length<3)cand=WORDS.filter(ok);
+  const seen=new Set([ans]),wrong=[];
+  for(const x of shuffle(cand)){if(!seen.has(disp(x))){seen.add(disp(x));wrong.push(x);}if(wrong.length===3)break;}
+  const opts=shuffle([w,...wrong]);
+  const box=$("opts");box.innerHTML="";
+  opts.forEach(o=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=disp(o);
+    b.onclick=()=>choose(b,o===w,w,box);
+    box.appendChild(b);
+  });
+  $("fb").textContent="";$("fb").className="fb";
+  $("next").classList.add("hidden");
+}
+
+function choose(btn,ok,w,box){
+  if(answered)return;answered=true;
+  const ans=lastMode==="en2ja"?w.ja:w.en;
+  [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok");});
+  logAnswer(ok);
+  if(canSpeak){$("spk").classList.remove("hidden");if(autoSpeak&&lastMode==="ja2en")speak(w.en);}
+  if(ok){score++;const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"c"});const rv=isDue(h);h.c=(h.c||0)+1;h.s=streak(h)+1;h.l="c";h.u=Date.now();
+    if(rv){h.r=1;h.m=h.u;}else if(h.s===MASTER){h.m=h.u;h.r=0;}
+    $("fb").textContent=rv?"⭕ 正解!🔁 復習クリア(習得済みを維持)":h.s===MASTER?`⭕ 正解!🎓 ${MASTER}回正解で習得済みになりました(${REVIEW_DAYS}日後に復習)`:"⭕ 正解!";$("fb").className="fb ok";}
+  else{btn.classList.add("ng");wrongs.push(w);const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"w"});h.w++;h.s=0;h.r=0;h.m=0;h.t=Date.now();h.u=h.t;h.l="w";$("fb").textContent=`❌ 正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
+  saveHist();
+  $("sc").textContent=`正解 ${score}`;
+  $("next").textContent=idx===qs.length-1?"結果を見る":"次へ";
+  $("next").classList.remove("hidden");
+  $("next").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
+$("next").onclick=()=>{idx++;idx>=qs.length?finish():render();};
+
+function finish(){
+  $("bar").style.width="100%";
+  const pct=Math.round(score/qs.length*100);
+  $("rs").textContent=`${score} / ${qs.length}`;
+  $("rr").textContent=`正答率 ${pct}% ` + (pct>=90?"🎉 すばらしい!":pct>=70?"👍 あと少し!":"💪 くり返して覚えよう");
+  if(qs.length>=10&&(best[lastMode]==null||pct>best[lastMode])){best[lastMode]=pct;store.set("eiken1_best",best);}
+  const wl=$("wrong");wl.innerHTML="";
+  wrongs.forEach(w=>{const li=document.createElement("li");li.innerHTML=`<b></b><span></span>`;li.firstChild.textContent=w.en;li.lastChild.textContent=`${w.ja}(${POSNAME[w.pos]})`;wl.appendChild(li);});
+  $("wrongBox").classList.toggle("hidden",wrongs.length===0);
+  $("retryWrong").classList.toggle("hidden",wrongs.length===0);
+  show("result");
+}
+
+$("start").onclick=()=>{
+  let pool=WORDS.filter(w=>(sel.pos==="all"||w.pos===sel.pos)&&!isMastered(w));
+  if(!pool.length){alert("この種類の語はすべて習得済みです。学習履歴の「習得済み」から出題に戻せます。");return;}
+  const n=+sel.num;
+  pool=shuffle(pool);if(n>0)pool=pool.slice(0,n);
+  startQuiz(pool,sel.mode);
+};
+$("startWeak").onclick=()=>{
+  const pool=histRows("w").map(r=>r.w);
+  if(pool.length)startQuiz(pool,sel.mode);
+};
+$("retryWrong").onclick=()=>startQuiz(wrongs.slice(),lastMode);
+$("home2").onclick=()=>{refreshHome();show("home");};
+$("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome();show("home");}};
+["modeSeg","posSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
+
+// ---- 学習履歴 ----
+// f: "miss"=ミスしたことのある語 / "w"=ミスした語のうち未習得 / "m"=習得済み(ミスなしで2回正解した語を含む)
+function histRows(f){
+  const map=new Map(WORDS.map(w=>[key(w),w]));
+  const ok=h=>f==="m"?streak(h)>=MASTER:(h.w>0&&(f==="miss"||streak(h)<MASTER));
+  const when=h=>f==="m"?(h.u||0):(h.t||0);
+  return Object.keys(hist).filter(k=>map.has(k)&&ok(hist[k]))
+    .map(k=>({k,w:map.get(k),h:hist[k]})).sort((a,b)=>when(b.h)-when(a.h));
+}
+const fmtDate=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()}`;};
+sel.hist="miss";
+function renderHist(){
+  const rows=histRows(sel.hist);
+  const ul=$("histList");ul.innerHTML="";
+  $("histEmpty").classList.toggle("hidden",rows.length>0);
+  $("histPractice").classList.toggle("hidden",rows.length===0);
+  rows.forEach(({k,w,h})=>{
+    const li=document.createElement("li");
+    const main=document.createElement("div");main.className="hmain";
+    const b=document.createElement("b");b.textContent=w.en;
+    const s=document.createElement("span");s.textContent=`${w.ja}(${POSNAME[w.pos]})`;
+    const m=document.createElement("small");
+    const st=streak(h),parts=[];
+    if(h.w)parts.push(`ミス ${h.w}回`);
+    if(h.t)parts.push(`最終ミス ${fmtDate(h.t)}`);
+    if(st>=MASTER)parts.push(`🎓習得済み(正解 ${h.c||st}回)`+(isDue(h)?"・🔁復習待ち":""));
+    else if(h.l==="c")parts.push(`あと${MASTER-st}回正解で習得`);
+    m.textContent=parts.join(" ・");
+    main.append(b,s,m);
+    const del=document.createElement("button");
+    const inMastered=sel.hist==="m";
+    del.className="hdel";
+    del.textContent=inMastered?"↩":"×";
+    del.setAttribute("aria-label",inMastered?`${w.en}を出題に戻す`:`${w.en}を履歴から削除`);
+    del.title=inMastered?"出題に戻す":"履歴から削除";
+    del.onclick=()=>{
+      if(inMastered){h.s=0;h.r=0;h.m=0;if(!h.w)delete hist[k];}   // 習得を取り消して出題対象に戻す(ミス履歴は残す)
+      else delete hist[k];
+      saveHist();renderHist();
+    };
+    li.append(main,del);ul.appendChild(li);
+  });
+  $("histPractice").textContent=`この一覧から出題(${rows.length}語)`;
+}
+bindSeg("histSeg","hist");
+$("histSeg").addEventListener("click",renderHist);
+$("openHist").onclick=()=>{renderHist();show("hist");};
+$("histBack").onclick=()=>{refreshHome();show("home");};
+$("histPractice").onclick=()=>{const pool=histRows(sel.hist).map(r=>r.w);if(pool.length)startQuiz(pool,sel.mode);};
+$("histClear").onclick=()=>{if(confirm("学習履歴(ミスの記録と習得済みの語)をすべて消しますか?(元に戻せません)")){hist={};saveHist();renderHist();}};
+refreshHome();
+</script>
+</body>
+</html>
