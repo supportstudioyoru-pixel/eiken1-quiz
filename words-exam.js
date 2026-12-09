@@ -12,7 +12,7 @@ rescind|動|(法律・決定を)撤回する
 grime|名|こびりついた汚れ
 ridge|名|尾根 / 隆起
 glaze|名|うわぐすり / つや出し
-niche|名|ニッチ / くぼみ
+niche|名|隙間市場・ニッチ / (壁などの)くぼみ / 適所
 posterity|名|後世の人々
 quarantine|名|隔離 / 検疫
 tempest|名|大嵐
@@ -29,21 +29,21 @@ brusquely|副|ぶっきらぼうに
 surreptitiously|副|こっそりと
 cordially|副|心から / 親しみを込めて
 ploddingly|副|とぼとぼと / 地道に
-impasse|名|行き詰まり
+impasse|名|袋小路 / 打開できない状況
 contempt|名|軽蔑
 jeopardy|名|危険 / 危機
 futility|名|無益 / むなしさ
 plantation|名|大農園
-socket|名|差し込み口 / くぼみ
+socket|名|差し込み口 / (関節などの)受け口・眼窩
 provision|名|備え / 規定 / (複数で)食料
 venture|名|冒険的事業
-percolate|動|染み込む / 浸透する
+percolate|動|染み込む / じわじわ広がる
 contort|動|ゆがめる / ねじ曲げる
 tarnish|動|曇らせる / (名声を)汚す
 appraise|動|評価する / 鑑定する
 buttress|動|補強する / 支持する
 cajole|動|甘言で説得する
-redeem|動|(名誉を)回復する / 償う
+redeem|動|(名誉を)挽回する / 償う / (クーポンなどを)引き換える
 gratify|動|満足させる / 喜ばせる
 translucent|形|半透明の
 fortuitous|形|偶然の / 思いがけず幸運な
@@ -52,7 +52,7 @@ pamper|動|甘やかす
 scamper|動|ちょこちょこ走る
 wrest|動|もぎ取る
 peek|動|のぞき見する
-belittle|動|見くびる / けなす
+belittle|動|見くびる / 小さく見せる
 rotund|形|丸々と太った
 malevolent|形|悪意のある
 ascetic|形|禁欲的な
@@ -63,7 +63,7 @@ squeamish|形|神経質な / 吐き気を催しやすい
 enraptured|形|うっとりした
 lanky|形|ひょろ長い
 vivacious|形|快活な
-mutinous|形|反抗的な
+mutinous|形|反乱を起こしそうな / 反逆的な
 dilapidated|形|荒れ果てた
 caustic|形|辛辣な / 腐食性の
 ticklish|形|くすぐったがりの / 扱いにくい
@@ -71,20 +71,20 @@ subversive|形|体制転覆的な / 破壊的な
 impromptu|形|即興の
 repulse|動|撃退する / 不快にさせる
 extol|動|褒めたたえる
-conciliate|動|なだめる / 懐柔する
+conciliate|動|懐柔する / 和解させる
 bungle|動|下手にやり損なう
-consolidate|動|統合する / 強化する
+consolidate|動|統合する / 固める
 equivocate|動|あいまいな言い方をする
 alleviate|動|軽減する
 emanate|動|発散する / 放射される
 mutter|動|つぶやく
-bolster|動|強化する / 支える
+bolster|動|補強する / 後押しする
 lament|動|嘆く
 spar|動|スパーリングする / 言い争う
 defer|動|延期する / 従う
 elucidate|動|解明する
 solicit|動|懇願する / 募る
-dissipate|動|消散する / 浪費する
+dissipate|動|消散する / (財産を)散財する
 torment|名|苦痛 / 責め苦
 busker|名|大道芸人 / 路上演奏家
 vestige|名|名残 / 痕跡
@@ -93,8 +93,8 @@ stooge|名|手先 / 子分
 extraterrestrial|名|地球外生命体
 incumbent|名|現職者
 pilgrim|名|巡礼者
-inherent|形|固有の / 生来の
-eccentric|形|風変わりな
+inherent|形|本来備わっている / 生来の
+eccentric|形|風変わりな / 常軌を逸した
 auspicious|形|縁起のよい
 ornate|形|華麗な / 装飾的な
 pertinent|形|関連のある / 適切な
@@ -104,9 +104,9 @@ lucrative|形|もうかる
 obliterate|動|跡形もなく消す
 concoct|動|でっち上げる / 調合する
 acclimate|動|順応させる / 慣れる
-deduce|動|推論する
+deduce|動|演繹する / (結論を)導き出す
 queasy|形|吐き気がする / 落ち着かない
-staunch|形|忠実な / 断固とした
+staunch|形|忠実な / 筋金入りの
 porous|形|多孔質の / 水を通しやすい
 scruffy|形|みすぼらしい
 ditch|名|溝
@@ -118,7 +118,7 @@ coup|名|クーデター / 大成功
 dearth|名|欠乏
 ward|名|病棟 / 区
 entail|動|伴う / 必然的に含む
-placate|動|なだめる
+placate|動|(相手の怒りを)静める / 機嫌を取る
 mull|動|熟考する
 avert|動|避ける / 防ぐ
 alacrity|名|敏速さ / 乗り気
@@ -136,7 +136,7 @@ boisterous|形|騒々しい
 disheveled|形|乱れた / だらしない
 incisive|形|鋭い / 的確な
 suave|形|洗練された
-perennial|形|絶え間ない / 多年生の
+perennial|形|絶えず繰り返される / 多年生の
 clemency|名|寛大さ / 慈悲
 solvency|名|支払い能力
 tenure|名|在職期間 / 終身在職権
@@ -169,7 +169,7 @@ cluster|名|群れ / 集団
 downfall|名|没落
 rampage|名|大暴れ
 pretext|名|口実
-adjourn|動|休会する / 延期する
+adjourn|動|休会する / 散会する
 flounder|動|もがく / まごつく
 recant|動|(前言を)撤回する
 detonate|動|爆発する / 爆発させる
@@ -181,7 +181,7 @@ recklessly|副|無謀に
 sheepishly|副|きまり悪そうに
 eloquently|副|雄弁に
 amiably|副|愛想よく
-leverage|名|影響力 / てこの作用
+leverage|名|てこの作用 / 交渉上の強み
 palate|名|味覚 / 口蓋
 acrimony|名|辛辣さ / とげとげしさ
 decorum|名|礼儀 / 作法
@@ -189,27 +189,27 @@ caucus|名|党員集会 / 幹部会議
 substantiate|動|実証する
 pigeonhole|動|分類する / レッテルを貼る
 pulsate|動|脈打つ
-trifling|形|ささいな
+trifling|形|取るに足りない / わずかな
 sullen|形|不機嫌な
 derelict|形|放置された / 職務怠慢の
 enticing|形|魅力的な
 reclusive|形|隠遁した
 resplendent|形|きらびやかな
 complacent|形|自己満足の
-erratic|形|不規則な / 気まぐれな
+erratic|形|不規則な / 予測できない
 valiant|形|勇敢な
 defunct|形|機能していない / 消滅した
 serene|形|穏やかな
 despicable|形|卑劣な
 obstinate|形|頑固な
-insipid|形|味気ない / 面白みのない
+insipid|形|風味のない / 面白みのない
 expel|動|追い出す / 退学させる
 catapult|動|急に押し上げる
 modulate|動|調節する
 mutilate|動|切断する / 損なう
 constellation|名|星座
 deluge|名|大洪水 / 殺到
-tenet|名|教義 / 主義
+tenet|名|(基本的な)信条 / 主義
 combustion|名|燃焼
 clatter|動|ガチャガチャ音を立てる
 spurn|動|はねつける

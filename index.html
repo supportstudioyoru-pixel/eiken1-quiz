@@ -282,7 +282,11 @@ function render(){
   const ans=mode==="en2ja"?w.ja:w.en;
   const disp=x=>mode==="en2ja"?x.ja:x.en;
   // 同義語(同じ日本語訳・同じ英単語)は誤答に混ぜない
-  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans;
+  // 日本語訳の意味(「 / 」区切り)が1つでも重なる語は誤答に混ぜない(正解が複数になるのを防ぐ)
+  const toks=s=>s.replace(/[(（][^)）]*[)）]/g,"").split("/").map(t=>t.trim()).filter(Boolean);
+  const wt=toks(w.ja);
+  const clash=x=>toks(x.ja).some(a=>wt.some(b=>a===b||(Math.min(a.length,b.length)>=4&&(a.includes(b)||b.includes(a)))));
+  const ok=x=>x.en!==w.en&&x.ja!==w.ja&&disp(x)!==ans&&!clash(x);
   let cand=WORDS.filter(x=>x.pos===w.pos&&ok(x));
   if(cand.length<3)cand=WORDS.filter(ok);
   const seen=new Set([ans]),wrong=[];

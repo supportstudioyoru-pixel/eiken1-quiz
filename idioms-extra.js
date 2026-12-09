@@ -107,8 +107,8 @@ in the nick of time|熟|間一髪で
 at stake|熟|危機にさらされて
 for the time being|熟|当分の間
 on the verge of|熟|~の寸前で
-in the wake of|熟|~の結果として
-by virtue of|熟|~のおかげで
+in the wake of|熟|~の後を受けて / ~の余波で
+by virtue of|熟|~のおかげで / ~の力によって
 in lieu of|熟|~の代わりに
 at odds with|熟|~と対立して
 in tandem with|熟|~と連動して

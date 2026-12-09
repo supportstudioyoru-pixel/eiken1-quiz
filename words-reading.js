@@ -5,7 +5,7 @@ postulate|動|仮定する / 前提とする
 debunk|動|(誤りを)暴く
 plausibility|名|もっともらしさ
 demagogue|名|扇動政治家
-endow|動|授ける / 寄付する
+endow|動|(才能などを)与える / 寄付する
 desertification|名|砂漠化
 crevice|名|岩などの割れ目
 germinate|動|発芽する
@@ -42,7 +42,7 @@ intermediary|名|仲介者
 facet|名|側面
 confer|動|授与する / 協議する
 expanse|名|広大な広がり
-exacerbate|動|悪化させる
+exacerbate|動|さらに悪化させる / 深刻化させる
 aristocracy|名|貴族階級
 reverence|名|畏敬
 infiltrate|動|潜入する / 浸透する
@@ -59,7 +59,7 @@ populace|名|一般民衆
 cognition|名|認知
 pinpoint|動|正確に特定する
 cripple|動|機能不全にする / 打撃を与える
-equitable|形|公平な
+equitable|形|公正な / 衡平な
 exert|動|(力を)行使する
 affluent|形|裕福な
 incremental|形|漸増的な
@@ -75,7 +75,7 @@ illegitimate|形|不法な / 非嫡出の
 apocalyptic|形|黙示録的な
 pinnacle|名|頂点
 excavation|名|発掘
-guise|名|見せかけ / 装い
+guise|名|装い / 口実となる外見
 cascade|名|連鎖 / 小さな滝
 deter|動|思いとどまらせる
 pragmatic|形|実利的な
@@ -114,7 +114,7 @@ congestion|名|混雑 / 渋滞
 harness|動|(力を)利用する
 susceptible|形|影響されやすい
 staple|名|主食 / 主要産物
-rigorous|形|厳格な
+rigorous|形|厳密な / 厳しい
 allegiance|名|忠誠
 exaggerate|動|誇張する
 sustenance|名|栄養 / 生計の手段
