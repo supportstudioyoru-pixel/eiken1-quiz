@@ -134,6 +134,7 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
     <div class="seg" id="histSeg">
       <button data-v="miss" class="on">ミスした語</button>
       <button data-v="w">未克服</button>
+      <button data-v="g">🤔あいまい</button>
       <button data-v="m">習得済み</button>
     </div>
     <ul class="hlist" id="histList"></ul>
@@ -152,7 +153,9 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
     <div class="qrow"><div class="q" id="qtext"></div><button class="spk hidden" id="spk" aria-label="発音を聞く">🔊</button></div>
     <div class="pos" id="qpos"></div>
     <div class="opts" id="opts"></div>
+    <button class="btn sub" id="idk" style="margin-top:10px;min-height:44px;padding:10px">❓ わからない(当てずっぽうで答えない)</button>
     <p class="fb" id="fb"></p>
+    <button class="btn sub hidden" id="guess" style="margin-top:10px;min-height:44px;padding:10px">🤔 勘で当たった(あいまい扱いにする)</button>
     <button class="btn hidden" id="next" style="margin-top:12px">次へ</button>
   </div>
   <button class="btn sub" id="quit">やめる</button>
@@ -162,12 +165,16 @@ h1{font-size:1.35rem;margin:8px 0 4px;text-align:center}
   <div class="card">
     <div class="score" id="rs"></div>
     <div class="rank" id="rr"></div>
+    <div id="guessBox" class="hidden">
+      <h2>🤔 勘で正解した(あいまいな)単語</h2>
+      <ul class="wlist" id="guessList"></ul>
+    </div>
     <div id="wrongBox" class="hidden">
       <h2>まちがえた単語</h2>
       <ul class="wlist" id="wrong"></ul>
     </div>
   </div>
-  <button class="btn" id="retryWrong">まちがえた単語をもう一度</button>
+  <button class="btn" id="retryWrong">まちがえた・あいまいな単語をもう一度</button>
   <button class="btn sub" id="home2">トップへ戻る</button>
 </section>
 </main>
@@ -223,7 +230,7 @@ bindSetting("speakSeg",v=>{autoSpeak=v==="on";store.set("eiken1_speak",autoSpeak
 setSegOn("themeSeg",theme);setSegOn("speakSeg",autoSpeak?"on":"off");applyTheme();
 if(dq&&dq.addEventListener)dq.addEventListener("change",applyTheme);
 $("spk").onclick=()=>{if(qs[idx])speak(qs[idx].en);};
-let qs=[],idx=0,score=0,wrongs=[],answered=false,lastMode="en2ja";
+let qs=[],idx=0,score=0,wrongs=[],guesses=[],snap=null,answered=false,lastMode="en2ja";
 
 const key=w=>w.en+"|"+w.pos;
 const isMastered=w=>{const h=hist[key(w)];return streak(h)>=MASTER&&!isDue(h);};
@@ -261,7 +268,7 @@ function refreshHome(){
 function startQuiz(pool,mode){
   lastMode=mode;
   qs=shuffle(pool);
-  idx=0;score=0;wrongs=[];
+  idx=0;score=0;wrongs=[];guesses=[];
   show("quiz");render();
 }
 
@@ -300,19 +307,21 @@ function render(){
     box.appendChild(b);
   });
   $("fb").textContent="";$("fb").className="fb";
+  $("idk").classList.remove("hidden");$("guess").classList.add("hidden");snap=null;
   $("next").classList.add("hidden");
 }
 
-function choose(btn,ok,w,box){
+function choose(btn,ok,w,box,unknown){
   if(answered)return;answered=true;
+  $("idk").classList.add("hidden");
   const ans=lastMode==="en2ja"?w.ja:w.en;
   [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===ans)b.classList.add("ok");});
   logAnswer(ok);
   if(canSpeak){$("spk").classList.remove("hidden");if(autoSpeak&&lastMode==="ja2en")speak(w.en);}
-  if(ok){score++;const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"c"});const rv=isDue(h);h.c=(h.c||0)+1;h.s=streak(h)+1;h.l="c";h.u=Date.now();
+  if(ok){snap={w,prev:hist[key(w)]?JSON.stringify(hist[key(w)]):null};score++;const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"c"});const rv=isDue(h);h.c=(h.c||0)+1;h.s=streak(h)+1;h.l="c";h.u=Date.now();
     if(rv){h.r=1;h.m=h.u;}else if(h.s===MASTER){h.m=h.u;h.r=0;}
-    $("fb").textContent=rv?"⭕ 正解!🔁 復習クリア(習得済みを維持)":h.s===MASTER?`⭕ 正解!🎓 ${MASTER}回正解で習得済みになりました(${REVIEW_DAYS}日後に復習)`:"⭕ 正解!";$("fb").className="fb ok";}
-  else{btn.classList.add("ng");wrongs.push(w);const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"w"});h.w++;h.s=0;h.r=0;h.m=0;h.t=Date.now();h.u=h.t;h.l="w";$("fb").textContent=`❌ 正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
+    $("fb").textContent=rv?"⭕ 正解!🔁 復習クリア(習得済みを維持)":h.s===MASTER?`⭕ 正解!🎓 ${MASTER}回正解で習得済みになりました(${REVIEW_DAYS}日後に復習)`:"⭕ 正解!";$("fb").className="fb ok";$("guess").classList.remove("hidden");}
+  else{if(btn)btn.classList.add("ng");wrongs.push(w);const h=hist[key(w)]||(hist[key(w)]={w:0,c:0,s:0,t:0,l:"w"});h.w++;h.s=0;h.r=0;h.m=0;h.t=Date.now();h.u=h.t;h.l="w";$("fb").textContent=(unknown?"❓ わからない → ":"❌ ")+`正解は「${ans}」(${w.en} = ${w.ja})`;$("fb").className="fb ng";}
   saveHist();
   $("sc").textContent=`正解 ${score}`;
   $("next").textContent=idx===qs.length-1?"結果を見る":"次へ";
@@ -320,6 +329,18 @@ function choose(btn,ok,w,box){
   $("next").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 
+$("idk").onclick=()=>{if(answered)return;const w=qs[idx];choose(null,false,w,$("opts"),true);};
+// 勘で正解した場合: 正解の加点(連続正解・習得)を取り消し、「あいまい」として再出題の対象にする
+$("guess").onclick=()=>{
+  if(!snap||!answered)return;
+  const w=snap.w,k=key(w);
+  if(snap.prev)hist[k]=JSON.parse(snap.prev);else delete hist[k];
+  const h=hist[k]||(hist[k]={w:0,c:0,s:0,t:0});
+  h.g=(h.g||0)+1;h.s=0;h.r=0;h.m=0;h.l="g";h.u=Date.now();
+  guesses.push(w);snap=null;saveHist();
+  $("guess").classList.add("hidden");
+  $("fb").textContent="🤔 あいまい扱いにしました(連続正解はリセット。あとで復習できます)";$("fb").className="fb";
+};
 $("next").onclick=()=>{idx++;idx>=qs.length?finish():render();};
 
 function finish(){
@@ -330,8 +351,12 @@ function finish(){
   if(qs.length>=10&&(best[lastMode]==null||pct>best[lastMode])){best[lastMode]=pct;store.set("eiken1_best",best);}
   const wl=$("wrong");wl.innerHTML="";
   wrongs.forEach(w=>{const li=document.createElement("li");li.innerHTML=`<b></b><span></span>`;li.firstChild.textContent=w.en;li.lastChild.textContent=`${w.ja}(${POSNAME[w.pos]})`;wl.appendChild(li);});
+  $("rr").textContent+=guesses.length?`(うち🤔勘 ${guesses.length}問)`:"";
+  const gl=$("guessList");gl.innerHTML="";
+  guesses.forEach(w=>{const li=document.createElement("li");li.innerHTML=`<b></b><span></span>`;li.firstChild.textContent=w.en;li.lastChild.textContent=`${w.ja}(${POSNAME[w.pos]})`;gl.appendChild(li);});
+  $("guessBox").classList.toggle("hidden",guesses.length===0);
   $("wrongBox").classList.toggle("hidden",wrongs.length===0);
-  $("retryWrong").classList.toggle("hidden",wrongs.length===0);
+  $("retryWrong").classList.toggle("hidden",wrongs.length+guesses.length===0);
   show("result");
 }
 
@@ -346,7 +371,7 @@ $("startWeak").onclick=()=>{
   const pool=histRows("w").map(r=>r.w);
   if(pool.length)startQuiz(pool,sel.mode);
 };
-$("retryWrong").onclick=()=>startQuiz(wrongs.slice(),lastMode);
+$("retryWrong").onclick=()=>startQuiz([...new Set([...wrongs,...guesses])],lastMode);
 $("home2").onclick=()=>{refreshHome();show("home");};
 $("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome();show("home");}};
 ["modeSeg","posSeg"].forEach(id=>$(id).addEventListener("click",refreshHome));
@@ -355,8 +380,8 @@ $("quit").onclick=()=>{if(confirm("クイズをやめますか?")){refreshHome()
 // f: "miss"=ミスしたことのある語 / "w"=ミスした語のうち未習得 / "m"=習得済み(ミスなしで2回正解した語を含む)
 function histRows(f){
   const map=new Map(WORDS.map(w=>[key(w),w]));
-  const ok=h=>f==="m"?streak(h)>=MASTER:(h.w>0&&(f==="miss"||streak(h)<MASTER));
-  const when=h=>f==="m"?(h.u||0):(h.t||0);
+  const ok=h=>f==="m"?streak(h)>=MASTER:f==="g"?(h.g>0&&streak(h)<MASTER):f==="miss"?h.w>0:((h.w>0||h.g>0)&&streak(h)<MASTER);
+  const when=h=>(f==="m"||f==="g")?(h.u||0):(h.t||0);
   return Object.keys(hist).filter(k=>map.has(k)&&ok(hist[k]))
     .map(k=>({k,w:map.get(k),h:hist[k]})).sort((a,b)=>when(b.h)-when(a.h));
 }
@@ -375,6 +400,7 @@ function renderHist(){
     const m=document.createElement("small");
     const st=streak(h),parts=[];
     if(h.w)parts.push(`ミス ${h.w}回`);
+    if(h.g)parts.push(`🤔勘で正解 ${h.g}回`);
     if(h.t)parts.push(`最終ミス ${fmtDate(h.t)}`);
     if(st>=MASTER)parts.push(`🎓習得済み(正解 ${h.c||st}回)`+(isDue(h)?"・🔁復習待ち":""));
     else if(h.l==="c")parts.push(`あと${MASTER-st}回正解で習得`);
@@ -410,9 +436,9 @@ function exportHist(kind){
   const stamp=ymd(Date.now()).replace(/-/g,"");
   const map=new Map(WORDS.map(w=>[key(w),w]));
   const esc=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
-  const rows=[["英語","品詞","意味","ミス回数","正解回数","連続正解","状態","最終ミス日","最終回答日"]];
+  const rows=[["英語","品詞","意味","ミス回数","正解回数","連続正解","状態","最終ミス日","最終回答日","勘で正解した回数"]];
   Object.keys(hist).forEach(k=>{const h=hist[k],w=map.get(k);if(!w)return;const st=streak(h);
-    rows.push([w.en,POSNAME[w.pos],w.ja,h.w||0,h.c||0,st,st>=MASTER?"習得済み":(h.w>0?"未克服":"学習中"),ymd(h.t),ymd(h.u)]);});
+    rows.push([w.en,POSNAME[w.pos],w.ja,h.w||0,h.c||0,st,st>=MASTER?"習得済み":(h.w>0?"未克服":(h.g>0?"あいまい":"学習中")),ymd(h.t),ymd(h.u),h.g||0]);});
   dl(`${APP_ID}-history-${stamp}.csv`,"\ufeff"+rows.map(r=>r.map(esc).join(",")).join("\r\n"),"text/csv;charset=utf-8");
 }
 $("histExpCsv").onclick=()=>exportHist("csv");
